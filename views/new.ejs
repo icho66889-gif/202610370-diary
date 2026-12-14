@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일기 쓰기</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #fafafa; color: #222; }
+    .box { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; }
+    label { display: block; margin-top: 12px; margin-bottom: 6px; font-weight: bold; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    textarea { min-height: 160px; }
+    .btns { margin-top: 16px; display: flex; gap: 10px; }
+    .btn { padding: 9px 16px; border-radius: 6px; border: none; text-decoration: none; cursor: pointer; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-cancel { background: #e5e7eb; color: #111; }
+  </style>
+</head>
+<body>
+  <h1>일기 쓰기</h1>
+  <div class="box">
+    <form action="/diaries" method="POST">
+      <label for="title">제목</label>
+      <input id="title" name="title" type="text" required />
+
+      <label for="mood">오늘 기분</label>
+      <select id="mood" name="mood">
+        <option value="행복">행복</option>
+        <option value="평온" selected>평온</option>
+        <option value="피곤">피곤</option>
+        <option value="우울">우울</option>
+        <option value="설렘">설렘</option>
+      </select>
+
+      <label for="content">내용</label>
+      <textarea id="content" name="content" required></textarea>
+
+      <div class="btns">
+        <button type="submit" class="btn btn-primary">저장하기</button>
+        <a href="/" class="btn btn-cancel">목록으로</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

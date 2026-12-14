@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 일기장</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #fafafa; color: #222; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-edit { background: #e5e7eb; color: #111; }
+    .btn-del { background: #ef4444; color: #fff; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .meta { font-size: 13px; color: #666; margin-bottom: 8px; }
+    .content { white-space: pre-line; line-height: 1.5; margin: 10px 0 14px; }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    form { display: inline; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>일기장</h1>
+    <a href="/new" class="btn btn-primary">+ 일기 쓰기</a>
+  </div>
+
+  <% if (diaries.length === 0) { %>
+    <div class="card">아직 작성된 일기가 없습니다. 첫 일기를 써보세요!</div>
+  <% } %>
+
+  <% diaries.forEach(diary => { %>
+    <div class="card">
+      <div class="meta">
+        기분: <strong><%= diary.mood %></strong> ·
+        작성일: <%= new Date(diary.createdAt).toLocaleString('ko-KR') %>
+      </div>
+      <h2><%= diary.title %></h2>
+      <p class="content"><%= diary.content %></p>
+      <div class="actions">
+        <a href="/diaries/<%= diary._id %>/edit" class="btn btn-edit">수정하기</a>
+        <form action="/diaries/<%= diary._id %>?_method=DELETE" method="POST">
+          <button type="submit" class="btn btn-del">삭제하기</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</body>
+</html>
